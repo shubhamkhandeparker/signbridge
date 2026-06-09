@@ -39,6 +39,9 @@ android {
     buildFeatures {
         compose = true
     }
+    androidResources {
+        noCompress += "tflite"
+    }
 }
 
 dependencies {
@@ -64,15 +67,18 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:1.3.4")
     implementation("androidx.camera:camera-view:1.3.4")
 
-// MediaPipe (hand detection)
+    // MediaPipe (hand detection)
     implementation("com.google.mediapipe:tasks-vision:0.10.14")
 
-// Navigation
+    // Navigation
     implementation("androidx.navigation:navigation-compose:2.8.0")
 
-// ViewModel
+    // ViewModel
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.6")
 
     implementation("androidx.compose.material:material-icons-extended:1.7.0")
     implementation("com.google.accompanist:accompanist-permissions:0.34.0")
+
+    // TensorFlow Lite
+    implementation("org.tensorflow:tensorflow-lite:2.17.0")
 }

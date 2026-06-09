@@ -51,6 +51,7 @@ fun CameraWithDetection() {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val helper = remember { HandLandmarkerHelper(context) }
+    val classifier = remember { com.shubham.signbridge.ml.TFLiteSignClassifier(context) }
     val speech = remember { com.shubham.signbridge.ml.SpeechHelper(context) }
     var handStatus by remember { mutableStateOf("No hand detected") }
 
@@ -73,7 +74,7 @@ fun CameraWithDetection() {
                         val mpImage = BitmapImageBuilder(bitmap).build()
                         val result = helper.detect(mpImage)
                         handStatus = if (result.landmarks().isNotEmpty()) {
-                            com.shubham.signbridge.ml.SignClassifier.classify(result.landmarks()[0])
+                            classifier.classify(result.landmarks()[0])
                         } else {
                             "Show your hand"
                         }

@@ -13,10 +13,11 @@ import androidx.compose.ui.unit.sp
 fun HomeScreen(
     modifier: Modifier = Modifier,
     onSignToSpeech: () -> Unit,
-    onSpeechToSign: () -> Unit
-)  {
+    onSpeechToSign: () -> Unit,
+    onCollectData: () -> Unit
+) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -46,6 +47,13 @@ fun HomeScreen(
             modifier = Modifier.fillMaxWidth().height(56.dp)
         ) {
             Text("Speech → Sign", fontSize = 18.sp)
+        }
+        Spacer(Modifier.height(16.dp))
+        OutlinedButton(
+            onClick = onCollectData,
+            modifier = Modifier.fillMaxWidth().height(56.dp)
+        ) {
+            Text("🛠️ Collect Training Data", fontSize = 16.sp)
         }
     }
 }

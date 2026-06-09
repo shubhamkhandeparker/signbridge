@@ -13,7 +13,8 @@ fun AppNavigation(modifier: Modifier = Modifier) {
         composable("home") {
             HomeScreen(
                 onSignToSpeech = { nav.navigate("signToSpeech") },
-                onSpeechToSign = { nav.navigate("speechToSign") }
+                onSpeechToSign = { nav.navigate("speechToSign") },
+                onCollectData = { nav.navigate("dataCollector") }
             )
         }
         composable("signToSpeech") {
@@ -21,6 +22,9 @@ fun AppNavigation(modifier: Modifier = Modifier) {
         }
         composable("speechToSign") {
             SpeechToSignScreen()
+        }
+        composable("dataCollector") {
+            DataCollectorScreen()
         }
     }
 }

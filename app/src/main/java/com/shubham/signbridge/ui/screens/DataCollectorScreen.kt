@@ -25,6 +25,7 @@ import com.google.mediapipe.framework.image.BitmapImageBuilder
 import com.shubham.signbridge.ml.HandLandmarkerHelper
 import com.shubham.signbridge.ml.LandmarkLogger
 import java.util.concurrent.Executors
+import androidx.compose.foundation.lazy.items
 
 @OptIn(ExperimentalPermissionsApi::class)
 @SuppressLint("UnsafeOptInUsageError")
@@ -40,7 +41,7 @@ fun DataCollectorScreen() {
     var count by remember { mutableStateOf(0) }
     var latestLandmarks by remember { mutableStateOf<List<com.google.mediapipe.tasks.components.containers.NormalizedLandmark>?>(null) }
 
-    val labels = listOf("A", "B", "C", "D", "V")
+    val labels = ('A'..'Z').map { it.toString() }
 
     if (!cameraPermission.status.isGranted) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -95,8 +96,8 @@ fun DataCollectorScreen() {
                 fontSize = 20.sp
             )
             Spacer(Modifier.height(12.dp))
-            Row {
-                labels.forEach { label ->
+            androidx.compose.foundation.lazy.LazyRow {
+                items(labels) { label ->
                     Button(
                         onClick = { currentLabel = label; count = 0 },
                         modifier = Modifier.padding(4.dp)

@@ -21,12 +21,14 @@ import androidx.compose.ui.unit.sp
 import com.shubham.signbridge.ml.SpeechHelper
 import com.shubham.signbridge.viewmodel.ConversationMessage
 import com.shubham.signbridge.viewmodel.ConversationViewModel
+import com.shubham.signbridge.viewmodel.SettingsViewModel
 
 @Composable
-fun ConversationScreen(vm: ConversationViewModel) {
+fun ConversationScreen(vm: ConversationViewModel, settings: SettingsViewModel) {
     var flipped by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val speech = remember { SpeechHelper(context) }
+    val scale = settings.textScale
 
     val quickReplies = listOf("Yes", "No", "Thank you", "Please help", "Wait", "Hello")
 
@@ -43,7 +45,17 @@ fun ConversationScreen(vm: ConversationViewModel) {
         ) {
             Text("Conversation", fontSize = 22.sp, fontWeight = FontWeight.Bold)
             Row {
-                Button(onClick = { flipped = !flipped }) { Text("🔄 Flip") }
+                // Text size cycle: 1.0 -> 1.5 -> 2.0 -> back to 1.0
+                Button(onClick = {
+                    val next = when (scale) {
+                        1.0f -> 1.5f
+                        1.5f -> 2.0f
+                        else -> 1.0f
+                    }
+                    settings.updateTextScale(next)
+                }) { Text("A+") }
+                Spacer(Modifier.width(8.dp))
+                Button(onClick = { flipped = !flipped }) { Text("🔄") }
                 Spacer(Modifier.width(8.dp))
                 Button(onClick = { vm.clear() }) { Text("Clear") }
             }
@@ -51,7 +63,6 @@ fun ConversationScreen(vm: ConversationViewModel) {
 
         Spacer(Modifier.height(8.dp))
 
-        // Quick reply bar
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -76,16 +87,16 @@ fun ConversationScreen(vm: ConversationViewModel) {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(vm.messages) { msg ->
-                MessageBubble(msg)
+                MessageBubble(msg, scale)
             }
         }
     }
 }
 
 @Composable
-fun MessageBubble(msg: ConversationMessage) {
+fun MessageBubble(msg: ConversationMessage, scale: Float) {
     val align = if (msg.fromSigner) Alignment.Start else Alignment.End
-    val bubbleColor = if (msg.fromSigner) Color(0xFF2962FF) else Color(0xFF2E7D32)
+    val bubbleColor = if (msg.fromSigner) Color(0xFF1A237E) else Color(0xFF1B5E20)
     val who = if (msg.fromSigner) "Signed" else "Spoken"
 
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -94,11 +105,11 @@ fun MessageBubble(msg: ConversationMessage) {
                 .align(align)
                 .clip(RoundedCornerShape(16.dp))
                 .background(bubbleColor)
-                .padding(12.dp)
+                .padding(14.dp)
         ) {
             Column {
-                Text(who, color = Color.White, fontSize = 11.sp)
-                Text(msg.text, color = Color.White, fontSize = 18.sp)
+                Text(who, color = Color.White, fontSize = (12 * scale).sp)
+                Text(msg.text, color = Color.White, fontSize = (18 * scale).sp)
             }
         }
     }

@@ -7,12 +7,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.shubham.signbridge.viewmodel.ConversationViewModel
+import com.shubham.signbridge.viewmodel.SettingsViewModel
 
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
     val nav = rememberNavController()
-    // Shared conversation, lives across all screens
     val convoVm: ConversationViewModel = viewModel()
+    val settingsVm: SettingsViewModel = viewModel()
 
     NavHost(navController = nav, startDestination = "home", modifier = modifier) {
         composable("home") {
@@ -33,7 +34,7 @@ fun AppNavigation(modifier: Modifier = Modifier) {
             DataCollectorScreen()
         }
         composable("conversation") {
-            ConversationScreen(vm = convoVm)
+            ConversationScreen(vm = convoVm, settings = settingsVm)
         }
     }
 }

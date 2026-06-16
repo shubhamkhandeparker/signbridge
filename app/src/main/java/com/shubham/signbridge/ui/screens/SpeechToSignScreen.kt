@@ -18,13 +18,14 @@ import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 import com.shubham.signbridge.ml.VoiceRecognizer
+import com.shubham.signbridge.viewmodel.ConversationViewModel
 
 @OptIn(
     ExperimentalPermissionsApi::class,
     ExperimentalLayoutApi::class
 )
 @Composable
-fun SpeechToSignScreen() {
+fun SpeechToSignScreen(convoVm: ConversationViewModel) {
     val context = LocalContext.current
     val micPermission = rememberPermissionState(Manifest.permission.RECORD_AUDIO)
     val recognizer = remember { VoiceRecognizer(context) }
@@ -46,7 +47,11 @@ fun SpeechToSignScreen() {
                 if (micPermission.status.isGranted) {
                     status = "Listening..."
                     recognizer.listen(
-                        onResult = { spokenText = it.uppercase(); status = "Heard: $it" },
+                        onResult = {
+                            spokenText = it.uppercase()
+                            status = "Heard: $it"
+                            convoVm.addSpokenText(it)
+                        },
                         onError = { status = "Try again" }
                     )
                 } else {

@@ -14,7 +14,8 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     onSignToSpeech: () -> Unit,
     onSpeechToSign: () -> Unit,
-    onCollectData: () -> Unit
+    onCollectData: () -> Unit,
+    onConversation: () -> Unit
 ) {
     Column(
         modifier = modifier
@@ -47,6 +48,13 @@ fun HomeScreen(
             modifier = Modifier.fillMaxWidth().height(56.dp)
         ) {
             Text("Speech → Sign", fontSize = 18.sp)
+        }
+        Spacer(Modifier.height(16.dp))
+        Button(
+            onClick = onConversation,
+            modifier = Modifier.fillMaxWidth().height(56.dp)
+        ) {
+            Text("💬 Conversation", fontSize = 18.sp)
         }
         Spacer(Modifier.height(16.dp))
         OutlinedButton(

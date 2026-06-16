@@ -23,15 +23,16 @@ import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 import com.google.mediapipe.framework.image.BitmapImageBuilder
 import com.shubham.signbridge.ml.HandLandmarkerHelper
+import com.shubham.signbridge.viewmodel.ConversationViewModel
 import java.util.concurrent.Executors
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
-fun SignToSpeechScreen() {
+fun SignToSpeechScreen(convoVm: ConversationViewModel) {
     val cameraPermission = rememberPermissionState(Manifest.permission.CAMERA)
 
     if (cameraPermission.status.isGranted) {
-        CameraWithDetection()
+        CameraWithDetection(convoVm)
     } else {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -47,7 +48,7 @@ fun SignToSpeechScreen() {
 
 @SuppressLint("UnsafeOptInUsageError")
 @Composable
-fun CameraWithDetection() {
+fun CameraWithDetection(convoVm: ConversationViewModel) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val helper = remember { HandLandmarkerHelper(context) }
@@ -94,7 +95,10 @@ fun CameraWithDetection() {
             modifier = Modifier.align(Alignment.BottomStart).padding(start = 32.dp, bottom = 40.dp)
         )
         Button(
-            onClick = { speech.speak(handStatus) },
+            onClick = {
+                speech.speak(handStatus)
+                convoVm.addSignedText(handStatus)
+            },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(24.dp)

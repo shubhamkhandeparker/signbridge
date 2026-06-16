@@ -81,4 +81,7 @@ dependencies {
 
     // TensorFlow Lite
     implementation("org.tensorflow:tensorflow-lite:2.17.0")
+
+    // Local storage
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
 }

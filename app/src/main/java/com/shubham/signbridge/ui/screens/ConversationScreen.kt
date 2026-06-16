@@ -6,10 +6,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -19,15 +20,25 @@ import com.shubham.signbridge.viewmodel.ConversationViewModel
 
 @Composable
 fun ConversationScreen(vm: ConversationViewModel) {
-    Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
+    var flipped by remember { mutableStateOf(false) }
 
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .rotate(if (flipped) 180f else 0f)
+            .padding(12.dp)
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text("Conversation", fontSize = 22.sp, fontWeight = FontWeight.Bold)
-            Button(onClick = { vm.clear() }) { Text("Clear") }
+            Row {
+                Button(onClick = { flipped = !flipped }) { Text("🔄 Flip") }
+                Spacer(Modifier.width(8.dp))
+                Button(onClick = { vm.clear() }) { Text("Clear") }
+            }
         }
 
         Spacer(Modifier.height(8.dp))
